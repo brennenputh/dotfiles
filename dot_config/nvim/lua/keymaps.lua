@@ -111,10 +111,10 @@ keymap("n", "<leader>o", function()
 		if outline.has_focus() then
 			outline.close()
 		else
-      outline.focus_outline()
+			outline.focus_outline()
 		end
-  else
-    outline.open()
+	else
+		outline.open()
 	end
 end, { desc = "Outline View" })
 

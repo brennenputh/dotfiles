@@ -230,8 +230,8 @@ keymap("n", "<leader>gp", function()
 end, { desc = "Git Push" })
 keymap("n", "<leader>gu", "<cmd>Git pull<cr>", { desc = "Git Pull" })
 keymap("n", "<leader>gs", "<cmd>Git status<cr>", { desc = "Git Status" })
-keymap("n", "<leader>gs", "<cmd>Git diff<cr>", { desc = "Git Diff" })
 keymap("n", "<leader>gb", "<cmd>Git blame<cr>", { desc = "Git Blame" })
+keymap("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Git Diff" })
 
 local Terminal = require("toggleterm.terminal").Terminal
 local git_graph = Terminal:new({

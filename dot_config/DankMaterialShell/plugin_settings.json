@@ -27,5 +27,14 @@
     "enabled": true,
     "isEnabled": false,
     "clickCount": 8
+  },
+  "discordVoice": {
+    "enabled": true
+  },
+  "bongoCat": {
+    "enabled": true
+  },
+  "catWidget": {
+    "enabled": true
   }
 }

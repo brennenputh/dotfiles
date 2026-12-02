@@ -44,7 +44,7 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "BufLeave", "FocusLost" }, {
 -- Enable word wrap for text documents
 
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "markdown", "plaintex", "tex", "asciidoc" },
+	pattern = { "markdown", "plaintex", "tex", "asciidoc", "typst" },
 	callback = function()
 		vim.opt_local.wrap = true
 		vim.opt_local.linebreak = true

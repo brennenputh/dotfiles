@@ -229,23 +229,11 @@
       "id": "profile_1778372874830_vm2jb8y",
       "name": "Summer Home",
       "outputs": {
-        "HP Inc. HP E22 G5 CNK5130289": {
-          "mode": "1920x1080@60.000",
-          "position": {
-            "x": 0,
-            "y": 163
-          },
-          "scale": 1,
-          "transform": "90",
-          "vrr": false,
-          "disabled": false,
-          "niri": {}
-        },
         "BOE 0x0BCA Unknown": {
           "mode": "2256x1504@59.999",
           "position": {
-            "x": 1080,
-            "y": 1080
+            "x": 1920,
+            "y": 1440
           },
           "scale": 1.5,
           "transform": "Normal",
@@ -253,10 +241,10 @@
           "disabled": false,
           "niri": {}
         },
-        "HP Inc. HP E22 G5 VNG5400JJD": {
-          "mode": "1920x1080@60.000",
+        "LG Electronics LG ULTRAWIDE 304NTUWA9574": {
+          "mode": "3440x1440@59.987",
           "position": {
-            "x": 1080,
+            "x": 1052,
             "y": 0
           },
           "scale": 1,

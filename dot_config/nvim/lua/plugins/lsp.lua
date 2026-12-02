@@ -9,7 +9,6 @@ local M = {
 				"williamboman/mason.nvim",
 				lazy = false,
 			},
-			"neovim/nvim-lspconfig",
 		},
 	},
 	config = function()
@@ -30,14 +29,15 @@ local M = {
 				"marksman",
 				"openscad_lsp",
 				"pest_ls",
+				"psalm",
 				"pyright",
+				"qmlls",
 				"rust_analyzer",
 				"texlab",
+				"tinymist",
+				"ts_ls",
 				"vue_ls",
-        "ts_ls",
 				"yamlls",
-        "psalm",
-        "qmlls"
 			},
 			automatic_enable = {
 				exclude = {
@@ -101,16 +101,17 @@ local M = {
 			},
 		})
 
-		local vue_language_server_path = vim.fn.stdpath("data") .. "/mason/packages/vue-language-server/"
+		local vue_language_server_path = vim.fn.expand("$MASON/packages")
+			.. "/vue-language-server"
+			.. "/node_modules/@vue/language-server"
+		local tsserver_filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" }
 		local vue_plugin = {
 			name = "@vue/typescript-plugin",
 			location = vue_language_server_path,
 			languages = { "vue" },
 			configNamespace = "typescript",
-			enableForWorkspaceTypeScriptVersions = true,
 		}
-		vim.lsp.config("vtsls", {
-			filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
+		local vtsls_config = {
 			settings = {
 				vtsls = {
 					tsserver = {
@@ -120,12 +121,20 @@ local M = {
 					},
 				},
 			},
+			filetypes = tsserver_filetypes,
+		}
+
+		vim.lsp.config("ts_ls", {
+			init_options = {
+				plugins = {
+					vue_plugin,
+				},
+			},
+			filetypes = tsserver_filetypes,
 			on_attach = function()
 				vim.lsp.enable("vue_ls")
 			end,
 		})
-
-
 	end,
 }
 

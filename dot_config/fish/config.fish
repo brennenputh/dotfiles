@@ -42,3 +42,6 @@ if type -q pnpm
         set -gx PATH "$PNPM_HOME" $PATH
     end
 end
+
+function last_history_item; echo $history[1]; end 
+abbr -a !! --position anywhere --function last_history_item

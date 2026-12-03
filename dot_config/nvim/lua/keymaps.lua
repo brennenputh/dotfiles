@@ -90,7 +90,10 @@ keymap("n", "<leader>ff", ts_builtin.find_files, { desc = "Find Files" })
 keymap("n", "<leader>fr", ts_builtin.live_grep, { desc = "Ripgrep" })
 keymap("n", "<leader>fb", function()
 	require("telescope").extensions.notify.notify()
-end, { desc = "Buffer Select" })
+end, { desc = "Notification Select" })
+keymap("n", "<leader>fp", function()
+	require("telescope").extensions.projects.projects()
+end, { desc = "Project Select" })
 
 -- Integration: nvim-notify
 keymap("n", "<leader>fn", ":Telescope notify<CR>", { desc = "Notifications" })

@@ -1,11 +1,12 @@
--- Enables vim's treesitter.  The pcall is just in case nvim-treesitter hasn't installed the parser.
 vim.api.nvim_create_autocmd("FileType", {
+  desc = "Enable treesitter for relevant buffers.",
 	callback = function(ctx)
 		local bo = vim.bo[ctx.buf]
 		if bo.readonly or bo.buftype ~= "" then
 			return
 		end
 
+    -- pcall handles the parser not being installed.
 		if not pcall(vim.treesitter.start) then
       return
 		end
@@ -38,16 +39,5 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "BufLeave", "FocusLost" }, {
 			end)
 			b.saveQueued = false
 		end, debounce)
-	end,
-})
-
--- Enable word wrap for text documents
-
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "markdown", "plaintex", "tex", "asciidoc", "typst" },
-	callback = function()
-		vim.opt_local.wrap = true
-		vim.opt_local.linebreak = true
-		vim.opt_local.breakindent = true
 	end,
 })

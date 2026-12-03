@@ -59,8 +59,17 @@ vim.opt.ruler = false
 -- Always show the sign column, to prevent shifting text when signs show up
 vim.opt.signcolumn = "yes"
 
--- Never wrap. Note that this option is overridden in autocmds for certain filetypes.
+-- Never wrap, except for certain filetypes.
 vim.opt.wrap = false
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Enable word wrapping for specific text documents",
+	pattern = { "markdown", "plaintex", "tex", "asciidoc", "typst" },
+	callback = function()
+		vim.opt_local.wrap = true
+		vim.opt_local.linebreak = true
+		vim.opt_local.breakindent = true
+	end,
+})
 
 -- Padding around the cursor for context
 vim.opt.scrolloff = 8

@@ -83,6 +83,11 @@ keymap("v", "p", "P")
 
 --[[ PLUGINS ]]
 
+-- floatty
+local term = require("floatty").setup({ cmd = "fish" })
+vim.keymap.set('n', '<C-\\>', function() term.toggle() end)
+vim.keymap.set('t', '<C-\\>', function() term.toggle() end)
+
 -- Telescope
 wk_add("<leader>f", "Telescope")
 local ts_builtin = require("telescope.builtin")
@@ -235,18 +240,6 @@ keymap("n", "<leader>gu", "<cmd>Git pull<cr>", { desc = "Git Pull" })
 keymap("n", "<leader>gs", "<cmd>Git status<cr>", { desc = "Git Status" })
 keymap("n", "<leader>gb", "<cmd>Git blame<cr>", { desc = "Git Blame" })
 keymap("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Git Diff" })
-
-local Terminal = require("toggleterm.terminal").Terminal
-local git_graph = Terminal:new({
-	display_name = "Git Graph",
-	cmd = "git graph",
-	hidden = true,
-	direction = "vertical",
-})
-
-keymap("n", "<leader>gr", function()
-	git_graph:toggle()
-end, { desc = "Git Graph" })
 
 wk_add("<leader>gg", "GitHub")
 keymap("n", "<leader>ggi", function()

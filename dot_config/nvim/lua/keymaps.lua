@@ -53,10 +53,10 @@ local win_focus = function()
 
 	local current_win = vim.api.nvim_get_current_win()
 	local windows = vim.api.nvim_list_wins()
-	vim.api.nvim_win_set_width(0, vim.o.columns - (#windows * 20))
+	vim.api.nvim_win_resize(0, vim.o.columns - (#windows * 20), -1)
 	for _, win in ipairs(windows) do
 		if win ~= current_win then
-			vim.api.nvim_win_set_width(win, 20)
+			vim.api.nvim_win_resize(win, 20, -1)
 		end
 	end
 end
@@ -68,7 +68,7 @@ keymap("n", "<leader>rk", win_resize(0, 3, "up"))
 keymap("n", "<leader>rl", win_resize(0, 10, "right"))
 keymap("n", "<leader>r=", "<C-w>=", { desc = "Equalize Windows" })
 keymap("n", "<leader>rs", function()
-	vim.api.nvim_win_set_width(0, 20)
+	vim.api.nvim_win_resize(0, 20, -1)
 end)
 keymap("n", "<leader>rf", win_focus)
 

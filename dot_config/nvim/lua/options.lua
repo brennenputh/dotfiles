@@ -62,7 +62,7 @@ vim.opt.signcolumn = "yes"
 -- Never wrap, except for certain filetypes.
 vim.opt.wrap = false
 vim.api.nvim_create_autocmd("FileType", {
-  desc = "Enable word wrapping for specific text documents",
+	desc = "Enable word wrapping for specific text documents",
 	pattern = { "markdown", "plaintex", "tex", "asciidoc", "typst" },
 	callback = function()
 		vim.opt_local.wrap = true
@@ -89,3 +89,5 @@ vim.opt.formatoptions:remove({ "c", "r", "o" })
 
 -- Wrap at breakat instead of end of buffer columns
 vim.opt.linebreak = true
+
+-- nvim-tree separators

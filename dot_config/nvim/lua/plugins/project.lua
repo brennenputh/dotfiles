@@ -1,7 +1,8 @@
 local M = {
-	"ahmedkhalf/project.nvim",
+	"DrKJeff16/project.nvim",
+	cond = vim.fn.executable("fd") == 1 or vim.fn.executable("fdfind") == 1,
 	config = function()
-		require("project_nvim").setup({
+		require("project").setup({
 			patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn" },
 		})
 	end,

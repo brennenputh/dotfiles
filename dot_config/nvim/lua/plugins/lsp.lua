@@ -35,7 +35,7 @@ local M = {
 				"texlab",
 				"tinymist",
 				"ts_ls",
-        "ty",
+				"ty",
 				"vue_ls",
 				"yamlls",
 			},

@@ -84,9 +84,22 @@ keymap("v", "p", "P")
 --[[ PLUGINS ]]
 
 -- floatty
-local term = require("floatty").setup({ cmd = "fish" })
-vim.keymap.set('n', '<C-\\>', function() term.toggle() end)
-vim.keymap.set('t', '<C-\\>', function() term.toggle() end)
+local term = require("floatty").setup({
+	cmd = "fish",
+	window = {
+		row = function()
+			return vim.o.lines - 11
+		end,
+		width = 1.0,
+		height = 15,
+	},
+})
+vim.keymap.set("n", "<C-\\>", function()
+	term.toggle()
+end)
+vim.keymap.set("t", "<C-\\>", function()
+	term.toggle()
+end)
 
 -- Telescope
 wk_add("<leader>f", "Telescope")
